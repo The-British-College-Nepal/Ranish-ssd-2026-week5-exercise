@@ -9,12 +9,12 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 /**
  * Step 3: Edge Cases, Negative Bounds & Mutation Verification.
- * 
+ *
  * Verifies that:
  * 1. setSides handles negative inputs safely with Math.abs.
  * 2. setSides(int length, int other) correctly updates sides.
  * 3. Triangle calculation bugs have been fully fixed.
- * 
+ *
  * @author mdixon (adapted by Sudan Pudasaini)
  */
 @DisplayName("Step 3: Edge Cases, Negative Values & Full Suite Verification")
@@ -22,10 +22,10 @@ public class Step3EdgeCasesAndCoverageTest {
 
     @ParameterizedTest
     @CsvSource({
-        "-10, 10, 10",
-        "10, -10, 10",
-        "10, 10, -10",
-        "-20, -20, -20"
+            "-10, 10, 10",
+            "10, -10, 10",
+            "10, 10, -10",
+            "-20, -20, -20"
     })
     @DisplayName("Negative side lengths are converted to absolute positive values")
     void testNegativeSideInputs(int a, int b, int c) {
@@ -59,5 +59,39 @@ public class Step3EdgeCasesAndCoverageTest {
         assertEquals(15, tri.getSideB());
         assertEquals(15, tri.getSideC());
         assertTrue(tri.isEquilateral());
+    }
+
+    @Test
+    @DisplayName("Negative values in 3-arg setSides() are normalized")
+    void testNegativeSetSidesThreeArgs() {
+        Triangle tri = new Triangle();
+        tri.setSides(-3, -4, -5);
+
+        assertEquals(3, tri.getSideA());
+        assertEquals(4, tri.getSideB());
+        assertEquals(5, tri.getSideC());
+        assertTrue(tri.isScalene());
+    }
+
+    @Test
+    @DisplayName("Negative single-length constructor is normalized")
+    void testNegativeSingleLengthConstructor() {
+        Triangle tri = new Triangle(-7);
+
+        assertEquals(7, tri.getSideA());
+        assertEquals(7, tri.getSideB());
+        assertEquals(7, tri.getSideC());
+        assertTrue(tri.isEquilateral());
+    }
+
+    @Test
+    @DisplayName("setSides(length, other) normalizes negative values")
+    void testTwoArgumentSetSidesNegative() {
+        Triangle tri = new Triangle();
+        tri.setSides(-20, -30);
+
+        assertEquals(20, tri.getSideA());
+        assertEquals(20, tri.getSideB());
+        assertEquals(30, tri.getSideC());
     }
 }
